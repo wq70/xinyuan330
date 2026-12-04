@@ -1,0 +1,12 @@
+name = "ephone-wechat-connect"
+main = "worker.mjs"
+compatibility_date = "2026-09-30"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "CONNECTION"
+class_name = "WechatConnection"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WechatConnection"]

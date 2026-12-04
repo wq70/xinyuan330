@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.ephone-wechat/
+.dev.vars
+.env
