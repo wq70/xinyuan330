@@ -658,7 +658,7 @@
 
           const historyMessage = {
             role: 'system',
-            content: `[系统提示：用户刚刚发布了一条动态(ID: ${newPostId})，内容摘要是：“${postSummary}”。请你【结合自己的角色设定、世界观和你们的最近聊天内容】，对这条动态发表一条自然的评论。]`,
+            content: `[系统提示：${window.RemarkNames.participantNames(chat).user}刚刚发布了一条动态(ID: ${newPostId})，内容摘要是：“${postSummary}”。请结合人设、世界观和最近聊天内容评论。]`,
             timestamp: Date.now(),
             isHidden: true
           };

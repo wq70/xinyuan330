@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const embedUpdateAnnouncement = require('./embed-update-announcement');
 
 const projectRoot = path.resolve(__dirname, '..');
 const fragmentDirectory = path.join(projectRoot, 'src', 'html');
@@ -36,12 +37,16 @@ const fragments = [
   'games-and-document-tail.html'
 ];
 
-const rawFragments = fragments.map(fragment => fs.readFileSync(path.join(fragmentDirectory, fragment), 'utf8').replace(/\r\n/g, '\n'));
-const embeddedAssets = ['update-log.html', 'modules/rendering-rule-worker.js', 'modules/rendering-rule-engine.js', 'archive/330--main/index.html', 'tutorial.html'];
+const rawFragments = fragments.map(fragment => {
+  const source = fs.readFileSync(path.join(fragmentDirectory, fragment), 'utf8').replace(/\r\n/g, '\n');
+  return embedUpdateAnnouncement(projectRoot, fragment, source);
+});
+const embeddedAssets = ['update-log.html', 'modules/rendering-rule-worker.js', 'modules/rendering-rule-engine.js', 'archive/330--main/index.html', 'tutorial.html',
+  'css/tools/fonts/inter-latin.woff2', 'css/tools/fonts/jetbrains-mono-latin.woff2'];
 const localAssets = Array.from(rawFragments.join('').matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/gi), match => match[1])
   .filter(asset => !/^(?:https?:)?\/\//i.test(asset))
   .map(asset => asset.replace(/^\.\//, '').split(/[?#]/, 1)[0]).filter(Boolean);
-const resourcePaths = Array.from(new Set(['manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/messages.svg',
+const resourcePaths = Array.from(new Set(['manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/messages.svg', 'icons/api-call-inspector.png', 'icons/desktop-pet.png',
   'modules/bootstrap/register-service-worker.js', 'modules/bootstrap/document-loader.js', ...embeddedAssets, ...localAssets]));
 const resourceData = new Map(resourcePaths.map(asset => {
   const bytes = fs.readFileSync(path.join(projectRoot, asset));

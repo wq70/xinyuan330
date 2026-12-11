@@ -1,13 +1,13 @@
 // Shared, row-aware ordering for chat controls. Existing saved toolbar orders are retained.
 const DEFAULT_BUTTON_ORDER = [
-  'open-sticker-panel-btn', 'send-photo-btn', 'camera-capture-btn', 'upload-image-btn', 'send-video-btn',
+  'open-sticker-panel-btn', 'send-photo-btn', 'camera-capture-btn', 'upload-image-btn', 'send-video-btn', 'send-file-btn',
   'transfer-btn', 'voice-message-btn', 'voice-record-btn', 'send-waimai-request-btn',
   'video-call-btn', 'group-video-call-btn', 'voice-call-btn', 'group-voice-call-btn', 'send-poll-btn',
   'share-link-btn', 'share-location-btn', 'gomoku-btn', 'open-shopping-btn', 'pat-btn',
   'edit-last-response-btn', 'regenerate-btn', 'generation-adjustments-btn', 'model-communication-btn',
   'propel-btn', 'show-announcement-board-btn', 'werewolf-game-btn', 'read-together-btn',
   'open-truth-game-btn', 'open-watch-together-btn', 'open-nai-gallery-btn', 'open-todo-list-btn',
-  'open-quick-reply-btn', 'narration-btn', 'stop-api-call-btn'
+  'open-quick-reply-btn', 'narration-btn', 'stop-api-call-btn', 'open-image-reference-btn'
 ];
 
 const CHAT_BUTTON_ORDER_GROUPS = [
